@@ -163,9 +163,9 @@ def _unserialize_extended_key(extended_key):
     assert isinstance(extended_key, bytes) and len(extended_key) == 78
     prefix = int.from_bytes(extended_key[:4], "big")
     if prefix in list(ENCODING_PREFIX["main"].values()):
-        network = "main"
-    else:
         network = "test"
+    else:
+        network = "main"
     depth = extended_key[4]
     fingerprint = extended_key[5:9]
     index = int.from_bytes(extended_key[9:13], "big")
