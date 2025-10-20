@@ -178,6 +178,7 @@ def _hardened_index_in_path(path):
 
 
 def _deriv_path_str_to_list(strpath):
+    list_path = []
     """Converts a derivation path as string to a list of integers
        (index of each depth)
 
@@ -186,10 +187,7 @@ def _deriv_path_str_to_list(strpath):
 
     :return: Derivation path as a list of integers (index of each depth)
     """
-    if not REGEX_DERIVATION_PATH.match(strpath):
-        raise ValueError("invalid format")
     indexes = strpath.split('/')[1:]
-    list_path = []
     for i in indexes:
         # if HARDENED
         if i[-1:] in ["'", "h", "H"]:
@@ -197,3 +195,5 @@ def _deriv_path_str_to_list(strpath):
         else:
             list_path.append(int(i))
     return list_path
+    if not REGEX_DERIVATION_PATH.match(strpath):
+        raise ValueError("invalid format")
