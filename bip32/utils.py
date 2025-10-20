@@ -40,7 +40,7 @@ def _derive_unhardened_private_child(privkey, chaincode, index):
     assert not index & HARDENED_INDEX
     pubkey = _privkey_to_pubkey(privkey)
     # payload is the I from the BIP. Index is 32 bits unsigned int, BE.
-    payload = hmac.new(chaincode, pubkey + index.to_bytes(4, "big"),
+    payload = hmac.new(chaincode, index.to_bytes(4, "big") + pubkey,
                        hashlib.sha512).digest()
     try:
         child_private = coincurve.PrivateKey(payload[:32]).add(privkey)
