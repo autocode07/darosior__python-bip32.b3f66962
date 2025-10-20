@@ -42,11 +42,6 @@ def _derive_unhardened_private_child(privkey, chaincode, index):
     # payload is the I from the BIP. Index is 32 bits unsigned int, BE.
     payload = hmac.new(chaincode, pubkey + index.to_bytes(4, "big"),
                        hashlib.sha512).digest()
-    try:
-        child_private = coincurve.PrivateKey(payload[:32]).add(privkey)
-    except ValueError:
-        raise BIP32DerivationError("Invalid private key at index {}, try the "
-                                   "next one!".format(index))
     return child_private.secret, payload[32:]
 
 
